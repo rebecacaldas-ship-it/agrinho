@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vale Sustentável | Simulador Estratégico</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="wood-navbar">
+        <nav>
+            <div class="logo logo-animated">🌱 Vale Sustentável</div>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#simulador">Painel de Decisões</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="dashboard-bar">
+        <div class="stat-badge" title="Saúde do Solo">⏳ Solo: <span id="stat-solo">70</span>%</div>
+        <div class="stat-badge" title="Preservação da Água">💧 Água: <span id="stat-agua">60</span>%</div>
+        <div class="stat-badge" title="Biodiversidade">🐝 Bio: <span id="stat-bio">60</span>%</div>
+        <div class="stat-badge cash" title="Lucro Acumulado">💰 Lucro: $<span id="stat-lucro">50</span></div>
+    </div>
+
+    <main>
+        <section id="home" class="hero fade-in">
+            <div class="hero-content">
+                <h1 class="bounce-title">Equilibre sua Safra!</h1>
+                <p>Bem-vindo ao simulador estratégico avançado. Suas decisões moldam o futuro da terra: o uso impensado de recursos traz lucro imediato, mas destrói a produtividade futura. Sobreviva aos eventos climáticos e cumpra as metas ecológicas!</p>
+                <a href="#simulador" class="btn-game pulse-button">Iniciar Temporada</a>
+            </div>
+            <div class="hero-avatar">
+                <div class="floating-scenery">
+                    <span class="sprite sun">☀️</span>
+                    <span class="sprite tractor">🚜</span>
+                    <span class="sprite crop">🌾</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="simulador" class="simulator-section fade-in">
+            <div class="game-panel">
+                <h2 class="panel-title">Manejo de Safra - Turno <span id="txt-turno">1</span></h2>
+                
+                <div class="main-game-layout">
+                    
+                    <div class="actions-column">
+                        <h3 class="box-title">🕹️ Caderno de Ações</h3>
+                        <p class="subtitle">Escolha qual estratégia aplicar neste turno:</p>
+                        
+                        <div class="action-card" id="act-quimico">
+                            <div class="action-info">
+                                <strong>⚠️ Defensivo Químico Intenso</strong>
+                                <span class="tags text-danger">+ Lucro Rápido | - Solo e Bio</span>
+                            </div>
+                            <button class="btn-game btn-action-trigger" data-action="quimico">Aplicar</button>
+                        </div>
+
+                        <div class="action-card" id="act-bio">
+                            <div class="action-info">
+                                <strong>🍃 Bioinsumos e Predadores Naturais</strong>
+                                <span class="tags text-success">- Custo Inicial | + Solo e Bio</span>
+                            </div>
+                            <button class="btn-game btn-action-trigger" data-action="bio">Aplicar</button>
+                        </div>
+
+                        <div class="action-card" id="act-irrigacao">
+                            <div class="action-info">
+                                <strong>💧 Irrigação Inteligente por Gotejo</strong>
+                                <span class="tags text-success">Economia de Água | Solo Úmido</span>
+                            </div>
+                            <button class="btn-game btn-action-trigger" data-action="irrigacao">Aplicar</button>
+                        </div>
+
+                        <button id="btn-passar-turno" class="btn-game btn-block btn-next-turn">⏭️ Avançar Estação (Clima)</button>
+                    </div>
+
+                    <div class="monitor-column">
+                        <h3 class="box-title">📡 Monitor Retro da IA</h3>
+                        <div class="monitor-screen" id="main-monitor">
+                            <div class="screen-content" id="monitor-text">
+                                > Central de inteligência ambiental carregada.<br>
+                                > Status da fazenda: Estável.<br>
+                                > Selecione uma ação ao lado ou avance a estação para testar sua resistência climática.
+                            </div>
+                        </div>
+                        
+                        <div class="event-box hidden alert-pulse" id="event-display">
+                            <div class="event-title">🚨 ALERTA CLIMÁTICO</div>
+                            <div id="event-text">Uma forte estiagem está se aproximando da região...</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="progression-panel">
+                    <div class="missions-box">
+                        <h3 class="box-title">📜 Objetivos da Temporada</h3>
+                        <ul class="missions-list">
+                            <li id="m1" class="undone">🎯 <strong>Guardião do Solo:</strong> Eleve a saúde do solo acima de 80%.</li>
+                            <li id="m2" class="undone">🎯 <strong>Preservação Hídrica:</strong> Mantenha a eficiência da água acima de 75%.</li>
+                            <li id="m3" class="undone">🎯 <strong>Sustentabilidade Lucrativa:</strong> Alcance $150 em caixa sem zerar a Biodiversidade.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="achievements-box">
+                        <h3 class="box-title">🏅 Medalhas Obtidas</h3>
+                        <div class="badges-grid" id="badges-container">
+                            <span class="badge locked" id="b-solo" title="Conquistado ao atingir 90% de saúde do solo">⏳ Mestre da Terra</span>
+                            <span class="badge locked" id="b-eco" title="Conquistado ao atingir 90% de Biodiversidade">🐝 Protetor Biológico</span>
+                            <span class="badge locked" id="b-rico" title="Conquistado ao juntar mais de $200">💰 Barão Verde</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Vale Sustentável — Aprenda jogando, cultive conservando. 🚜</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

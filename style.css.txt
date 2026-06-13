@@ -1,0 +1,403 @@
+/* Configurações de Estilo Retrô-Animado */
+:root {
+    --bg-sky: #E3F2FD;
+    --green-forest: #2E7D32;
+    --green-grass: #4CAF50;
+    --green-neon: #00FF66;
+    --wood-bark: #4E342E;
+    --wood-plank: #8D6E63;
+    --wood-sand: #D7CCC8;
+    --gold: #FFD700;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Nunito', sans-serif;
+    background: linear-gradient(180deg, var(--bg-sky) 0%, #FFF9C4 50%, #E8F5E9 100%);
+    color: var(--wood-bark);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, .logo, .panel-title, .box-title, .stat-badge, .badge {
+    font-family: 'Press Start 2P', cursive;
+}
+
+/* --- BARRA DE NAVEGAÇÃO --- */
+.wood-navbar {
+    background-color: var(--wood-plank);
+    border-bottom: 6px solid var(--wood-bark);
+    padding: 1rem 5%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 0.85rem;
+    color: white;
+    text-shadow: 2px 2px 0px var(--wood-bark);
+}
+
+.logo-animated {
+    animation: gentle-tilt 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 1.1rem;
+    transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+    transform: scale(1.1);
+    display: inline-block;
+}
+
+.menu-toggle {
+    display: none;
+    background: var(--wood-bark);
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* --- BARRA FIXA DE INDICADORES DO JOGO --- */
+.dashboard-bar {
+    background-color: var(--wood-bark);
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 12px;
+    position: sticky;
+    top: 65px;
+    z-index: 999;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.stat-badge {
+    color: white;
+    font-size: 0.65rem;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 2px solid var(--wood-sand);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.stat-pop {
+    transform: scale(1.25);
+    background-color: var(--green-forest);
+    border-color: var(--green-neon);
+}
+
+.stat-badge.cash {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* --- SEÇÃO HERO --- */
+main {
+    padding: 2rem 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 65vh;
+    gap: 2rem;
+}
+
+.bounce-title {
+    font-size: 1.8rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 0px white;
+    animation: bounce-text 4s ease-in-out infinite;
+    color: var(--wood-bark);
+}
+
+.hero-content p {
+    font-size: 1.25rem;
+    margin-bottom: 2.5rem;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+/* Elementos Gráficos de Cenário Flutuante */
+.hero-avatar {
+    position: relative;
+    width: 300px;
+    height: 250px;
+}
+
+.floating-scenery {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.sprite {
+    position: absolute;
+    display: inline-block;
+}
+
+.sun { font-size: 4.5rem; top: 10px; right: 20px; animation: spin 20s linear infinite; }
+.tractor { font-size: 5.5rem; bottom: 20px; left: 10px; animation: floating-game 3s ease-in-out infinite; }
+.crop { font-size: 3.5rem; bottom: 10px; right: 30px; animation: floating-game 2.5s ease-in-out infinite reverse; }
+
+/* --- COMPONENTES DE BOTÕES --- */
+.btn-game {
+    background-color: var(--green-grass);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 900;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 5px 0 var(--green-forest);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    text-align: center;
+}
+
+.btn-game:hover { background-color: #66BB6A; }
+.btn-game:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--green-forest); }
+.btn-block { width: 100%; }
+.pulse-button { animation: pulse-glow 2s infinite ease-in-out; }
+
+/* --- PAINEL PRINCIPAL DO SIMULADOR --- */
+.simulator-section { margin-top: 4rem; }
+
+.game-panel {
+    background-color: var(--wood-sand);
+    border: 8px solid var(--wood-bark);
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 12px 0 rgba(0,0,0,0.1);
+}
+
+.panel-title {
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 0 white;
+    color: var(--wood-bark);
+}
+
+.main-game-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 4px solid var(--wood-bark);
+}
+
+.box-title {
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    border-bottom: 3px double var(--wood-plank);
+    padding-bottom: 8px;
+    color: var(--wood-bark);
+}
+
+.subtitle { font-weight: 700; margin-bottom: 1.5rem; color: #555; }
+
+/* Cards de Ações Clitáveis */
+.action-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #F9F9F9;
+    border: 3px solid var(--wood-sand);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 12px;
+    transition: transform 0.15s ease;
+}
+
+.action-card:hover {
+    transform: translateX(4px);
+    background: #FFFDE7;
+    border-color: var(--wood-plank);
+}
+
+.action-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 70%;
+}
+
+.action-info strong { font-size: 1rem; color: var(--wood-bark); }
+.tags { font-size: 0.85rem; font-weight: 800; }
+.text-danger { color: #D32F2F; }
+.text-success { color: #388E3C; }
+
+.btn-next-turn {
+    background-color: #FFA000;
+    box-shadow: 0 5px 0 #E65100;
+    margin-top: 1.5rem;
+    font-weight: 900;
+}
+.btn-next-turn:hover { background-color: #FFB300; }
+
+/* --- MONITOR RETRO VIRTUAL DA IA --- */
+.monitor-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.monitor-screen {
+    background-color: #121212;
+    border: 6px solid #333;
+    border-radius: 10px;
+    padding: 1.5rem;
+    color: var(--green-neon);
+    font-family: monospace;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    min-height: 250px;
+    box-sizing: border-box;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.9);
+}
+
+/* Caixa de Eventos Climáticos Dinâmicos */
+.event-box {
+    margin-top: 1rem;
+    background-color: #FFCDD2;
+    color: #B71C1C;
+    border: 4px dashed #B71C1C;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.05);
+}
+
+.event-title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+    margin-bottom: 6px;
+}
+
+.event-box #event-text { font-weight: 700; line-height: 1.4; }
+
+/* --- PAINEL DE PROGRESSÃO (MISSÕES E METAS) --- */
+.progression-panel {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+    background-color: #F1F8E9;
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 4px dashed var(--wood-plank);
+}
+
+.missions-list { list-style: none; }
+.missions-list li {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    padding-left: 25px;
+    position: relative;
+}
+
+/* Status das Missões */
+.missions-list li.undone::before { content: "❌"; position: absolute; left: 0; }
+.missions-list li.done { color: #2E7D32; text-decoration: line-through; opacity: 0.85; }
+.missions-list li.done::before { content: "✅"; position: absolute; left: 0; }
+
+/* Grid de Medalhas */
+.badges-grid { display: flex; gap: 10px; flex-wrap: wrap; }
+.badge {
+    font-size: 0.55rem;
+    padding: 10px;
+    border-radius: 6px;
+    border: 2px solid var(--wood-bark);
+    text-align: center;
+    background: #E0E0E0;
+    color: #9E9E9E;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.badge.unlocked {
+    background: var(--gold);
+    color: var(--wood-bark);
+    box-shadow: 0 4px 0 var(--wood-bark);
+    animation: floating-game 2s infinite ease-in-out;
+}
+
+/* --- ANIMAÇÕES --- */
+@keyframes floating-game { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes bounce-text { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes gentle-tilt { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+@keyframes pulse-glow { 0%, 100% { transform: scale(1); box-shadow: 0 5px 0 var(--green-forest); } 50% { transform: scale(1.03); box-shadow: 0 5px 12px rgba(76, 175, 80, 0.3); } }
+@keyframes flash-glow { 0%, 100% { background-color: #FFCDD2; } 50% { background-color: #FF8A80; } }
+@keyframes shake-anim { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+
+.alert-pulse { animation: flash-glow 1.5s infinite ease-in-out; }
+.shake { animation: shake-anim 0.35s ease-in-out; }
+.hidden { display: none !important; }
+
+.fade-in { opacity: 0; transform: translateY(15px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 900px) {
+    .main-game-layout, .progression-panel { grid-template-columns: 1fr; }
+    .hero { flex-direction: column; text-align: center; }
+    .hero-avatar { width: 180px; height: 180px; margin: 0 auto; }
+    .dashboard-bar { flex-wrap: wrap; top: 60px; }
+}
+
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--wood-plank);
+        padding: 1.5rem;
+        border-bottom: 4px solid var(--wood-bark);
+        gap: 1.2rem;
+    }
+    .nav-links.active { display: flex; }
+}
